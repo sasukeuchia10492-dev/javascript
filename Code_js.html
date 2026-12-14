@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Learning Playground</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        h2 {
+            color: green; wsdadawdawdaddwadwwwww
+            margin-bottom: 15px;
+        }
+
+        input, select, button {
+            padding: 11px;
+            margin: 5px 3px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        .output {
+            background: #eff6ff;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 6px;
+            min-height: 40px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        #counter {
+            font-size: 35px;
+            font-weight: bold;
+            margin: 12px;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>JavaScript Learning Playground</h1>
+        <p>B.Tech Semester 1 | Web Designing</p>
+    </header>
+
+    <div class="section">
+        <h2>1. Variables and Data Types</h2>
+        <button id="variableBtn">Show Variables</button>
+        <div class="output" id="variableOutput"></div>
+    </div>
+
+    <div class="section">
+        <h2>2. JavaScript Operators</h2>
+        <input type="number" id="num1" placeholder="First Number">
+        <input type="number" id="num2" placeholder="Second Number">
+        <button id="operatorBtn">Calculate</button>
+        <div class="output" id="operatorOutput"></div>
+    </div>
+
+    <div class="section">
+        <h2>3. Functions</h2>
+        <input type="text" id="studentName" placeholder="Enter Your Name">
+        <button id="functionBtn">run Function</button>
+        <div class="output" id="functionOutput"></div>
+    </div>
+
+    <div class="section">
+        <h2>4. Conditional Statements</h2>
+        <input type="number" id="marks" placeholder="Enter Marks">
+        <button id="conditionBtn">Check Result</button>
+        <div class="output" id="conditionOutput"></div>
+    </div>
+
+    <div class="section">
+        <h2>5. Loops</h2>
+        <button id="forBtn">For Loop</button>
+        <button id="whileBtn">While Loop</button>
+        <div class="output" id="loopOutput"></div>
+    </div>
+
+    <div class="section">
+        <h2>6. DOM Manipulation</h2>
+        <p id="demoText">Welcome to JavaScript Programming!</p>
+        <button id="changeTextBtn">Change Text</button>
+        <button id="changeColorBtn">Change Color</button>
+    </div>
+
+    <div class="section">
+        <h2>7. Event Handling</h2>
+        <p>Click the button to increase the counter.</p>
+        <div id="counter">0</div>
+        <button id="increaseBtn">Increase</button>
+        <button id="decreaseBtn">Decrease</button>
+        <button id="resetBtn">Reset</button>
+    </div>
+
+    <div class="section">
+        <h2>8. Switch Statement</h2>
+        <select id="day">
+            <option value="">Select a month</option>
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+        </select>
+        <button id="switchBtn">Check Month</button>
+        <div class="output" id="switchOutput"></div>
+    </div>
+
+</div>
+
+<script>
+
+    let counter = 0;
+
+    const variableBtn = document.getElementById("variableBtn");
+
+    variableBtn.addEventListener("click", function() {
+
+        let name = "mbappe";
+        const age = 28;
+        var salary = 2000000;
+
+        let marks = 85;
+        let isStudent = true;
+        let subjects = ["HTML", "CSS", "JavaScript"];
+        let student = {
+            name: "mbappe",
+            age: 28
+        };
+
+        document.getElementById("variableOutput").innerHTML =
+            "Name: " + name +
+            "\nAge: " + age +
+            "\nSalary: " + salary +
+            "\nMarks: " + marks +
+            "\nIs Student: " + isStudent +
+            "\nSubjects: " + subjects.join(", ") +
+            "\nStudent Object: " + JSON.stringify(student) +
+            "\nData Type: " + typeof marks;
+    });
+
+    document.getElementById("operatorBtn").addEventListener("click", function() {
+
+        let a = Number(document.getElementById("num1").value);
+        let b = Number(document.getElementById("num2").value);
+
+        if (document.getElementById("num1").value === "" ||
+            document.getElementById("num2").value === "") {
+            document.getElementById("operatorOutput").textContent =
+                "Please enter both numbers.";
+            return;
+        }
+
+        let result =
+            "Addition: " + (a + b) +
+            "\nSubtraction: " + (a - b) +
+            "\nMultiplication: " + (a * b) +
+            "\nDivision: " + (b !== 0 ? a / b : "Cannot divide by zero") +
+            "\nModulus: " + (b !== 0 ? a % b : "Cannot divide by zero") +
+            "\nGreater Than: " + (a > b) +
+            "\nEqual To: " + (a === b);
+
+        document.getElementById("operatorOutput").textContent = result;
+
+    });
+
+    function greetStudent(name) {
+        return "Hello " + name + "! Welcome to JavaScript.";
+    }
+
+    document.getElementById("functionBtn").addEventListener("click", function() {
+
+        let name = document.getElementById("studentName").value;
+
+        if (name.trim() === "") {
+            document.getElementById("functionOutput").textContent =
+                "Please enter your name.";
+            return;
+        }
+
+        document.getElementById("functionOutput").textContent =
+            greetStudent(name);
+
+    });
+
+    document.getElementById("conditionBtn").addEventListener("click", function() {
+
+        let marksInput = document.getElementById("marks").value;
+        let marks = Number(marksInput);
+        let result;
+
+        if (marksInput === "" || marks < 0 || marks > 100) {
+            result = "Enter valid marks between 0 and 100.";
+        } else if (marks >= 90) {
+            result = "Grade A: Excellent!";
+        } else if (marks >= 75) {
+            result = "Grade B: Very Good!";
+        } else if (marks >= 50) {
+            result = "Grade C: Good!";
+        } else if (marks >= 35) {
+            result = "Grade D: Pass!";
+        } else {
+            result = "Fail!";
+        }
+
+        document.getElementById("conditionOutput").textContent = result;
+
+    });
+
+    document.getElementById("forBtn").addEventListener("click", function() {
+
+        let result = "";
+
+        for (let i = 1; i <= 7; i++) {
+            result += "Number: " + i + "\n";
+        }
+
+        document.getElementById("loopOutput").textContent = result;
+
+    });
+
+    document.getElementById("whileBtn").addEventListener("click", function() {
+
+        let i = 1;
+        let result = "";
+
+        while (i <= 11) {
+            result += "Number: " + i + "\n";
+            i++;
+        }
+
+        document.getElementById("loopOutput").textContent = result;
+
+    });
+
+    document.getElementById("changeTextBtn").addEventListener("click", function() {
+
+        document.getElementById("demoText").textContent =
+            "JavaScript changed this text using the DOM!";
+
+    });
+
+    document.getElementById("changeColorBtn").addEventListener("click", function() {
+
+        document.getElementById("demoText").style.color = "green";
+        document.getElementById("demoText").style.fontSize = "24px";
+
+    });
+
+    document.getElementById("increaseBtn").addEventListener("click", function() {
+
+        counter++;
+        document.getElementById("counter").textContent = counter;
+
+    });
+
+    document.getElementById("decreaseBtn").addEventListener("click", function() {
+
+        counter--;
+        document.getElementById("counter").textContent = counter;
+
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", function() {
+
+        counter = 0;
+        document.getElementById("counter").textContent = counter;
+
+    });
+
+    document.getElementById("switchBtn").addEventListener("click", function() {
+
+        let day = Number(document.getElementById("day").value);
+        let result;
+
+        switch (day) {
+            case 1:
+                result = "january";
+                break;
+            case 2:
+                result = "february";
+                break;
+            case 3:
+                result = "march ";
+                break;
+            case 4:
+                result = "april";
+                break;
+            case 5:
+                result = "may";
+                break;
+            case 6:
+                result = "june";
+                break;
+            case 7:
+                result = "july  ";
+                break;
+            case 8:
+                result = "august";
+                break;
+            case 9:
+                result = "september";
+                break; 
+            case 10:
+                result = "october";
+                break;
+            case 11:
+                result = "november";
+                break;
+            case 12:
+                result = "december";
+                break;
+            default:
+                result = "Please select a valid month.";
+        }
+
+        document.getElementById("switchOutput").textContent = result;
+
+    });
+
+</script>
+
+</body>
+</html>
